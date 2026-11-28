@@ -129,8 +129,9 @@ Hand labels are in [bench/judge-labels.jsonl](bench/judge-labels.jsonl), and eve
 ```
 src/Margin.Core      EPUB parsing, positions, pagination, SQLite library (horizon, notes, cards), service client
 src/Margin.App       Avalonia desktop app
-src/Margin.Cli       margin info|export <epub> (the book as the service sees it)
-tests/Margin.Tests   22 tests: EPUB parsing (a built test book and the five books), pagination, library, SM-2, client
+src/Margin.Cli       margin: info, export (the book as the service sees it), and chapters, horizon, read,
+                     search, characters, check for AI agents
+tests/Margin.Tests   26 tests: the agent's horizon (nothing past it at random horizons in five books, spoiler checks), EPUB parsing (a built test book and the five books), pagination, library, SM-2, client
 service/             Python companion: FastAPI on 127.0.0.1:8765, llama-server on :8090
   margin_service/    book.py (Horizon), index.py (passages, embeddings, search), guard.py, companion.py,
                      summaries.py, names.py + characters.py, vocabulary.py, server.py, evaluate.py
@@ -138,6 +139,46 @@ service/             Python companion: FastAPI on 127.0.0.1:8765, llama-server o
 bench/               the 49 questions and the hand labels
 data/books/          five Project Gutenberg EPUBs (public domain)
 ```
+
+## From an AI agent: `margin`
+
+An AI agent (Claude Code, Codex, Cursor and others) can be the companion itself, without the local
+model. It is also exactly the "model alone" row above: asked about a famous book, it knows the
+ending and tends to tell it. `margin` (margin-cli) keeps it to the reader's pages, with the same
+positions as the app:
+
+```bash
+bin/margin chapters BOOK.epub                                   # the chapters, numbered
+bin/margin horizon BOOK.epub --chapter 8                        # or --percent 40, or --text "the words just read"
+bin/margin search BOOK.epub --chapter 8 "Stapleton sister"      # passages read, best first (BM25)
+bin/margin read BOOK.epub --chapter 8 --chapter-text 7          # a chapter, cut at the horizon
+bin/margin characters BOOK.epub --chapter 8                     # people named so far
+bin/margin check BOOK.epub --chapter 8 --answer answer.txt      # the agent's answer, checked
+```
+
+- **Nothing past the horizon is printed.**
+  - `search` only scores passages that end before it.
+  - `read` refuses a chapter the reader has not reached.
+  - The character map counts only read text.
+  - A percentage is rounded to the end of its paragraph.
+- **`check`** catches two kinds of spoiler in the agent's answer:
+  - a name that appears in the unread part and nowhere in the read part ("Beryl" before the
+    reader meets her);
+  - any run of 8 words that exists only in the pages not yet read.
+
+  It cannot catch a spoiler the agent states in its own words, so the agent must still answer
+  only from what `search` and `read` give it.
+
+Tests (`SpoilerTests`):
+- over the five books at 12 random horizons each, no search result, chapter text or character runs
+  past the horizon;
+- Beryl is flagged at chapter 6 and not at the end;
+- eight words quoted from the last chapter are flagged.
+
+The [releases](https://github.com/YUStulinu/Margin/releases) hold `margin` as one self-contained
+file for Linux, Windows and macOS: no .NET, Python or model needed. [samples/](samples/) has a
+spoiler and a fair answer about The Hound of the Baskervilles. The skill that teaches an agent to
+use it is on [Agensi](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books).
 
 ## Running it
 
