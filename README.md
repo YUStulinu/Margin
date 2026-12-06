@@ -1,6 +1,6 @@
 # Margin
 
-> **Use it from your AI agent.** The [Spoiler-Free Reading Companion for EPUB Books](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/oKD06).
+> **Use it from your AI agent.** The [Spoiler-Free Reading Companion for EPUB Books](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/oKD06) and [Gumroad](https://iustinprodan.gumroad.com/l/inhgcb).
 
 An EPUB reader with a reading companion that has only read as far as you have.
 
