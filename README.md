@@ -1,8 +1,8 @@
 # Margin
 
-> **Use it from your AI agent.** The [Spoiler-Free Reading Companion for EPUB Books](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/oKD06) and [Gumroad](https://iustinprodan.gumroad.com/l/inhgcb).
+> **Use it from your AI agent.** The [Spoiler-Free Reading Companion for EPUB Books](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/oKD06), [Gumroad](https://iustinprodan.gumroad.com/l/inhgcb) and [AgentAlley](https://agentalley.io/item/?slug=margin-spoiler-free-reading-companion-for-epub-books).
 
-> **Try it free first.** [Margin Lite](https://agensi.io/skills/free-spoiler-free-book-recap-story-so-far) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/qox7k) and [Gumroad](https://iustinprodan.gumroad.com/l/margin-lite).
+> **Try it free first.** [Margin Lite](https://agensi.io/skills/free-spoiler-free-book-recap-story-so-far) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/qox7k), [Gumroad](https://iustinprodan.gumroad.com/l/margin-lite) and [AgentAlley](https://agentalley.io/item/?slug=margin-lite-free-spoiler-free-book-recap).
 
 An EPUB reader with a reading companion that has only read as far as you have.
 
