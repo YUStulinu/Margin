@@ -243,3 +243,7 @@ Margin is MIT ([LICENSE](LICENSE)). It uses:
 
 The model is downloaded by `fetch-deps.sh`, and the embedding model is downloaded on first use; neither
 is kept in this repository.
+
+---
+
+[Commit history](https://github.com/YUStulinu/Margin/commits/main/) · [Contributors](https://github.com/YUStulinu/Margin/graphs/contributors)
