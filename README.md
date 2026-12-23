@@ -184,6 +184,15 @@ file for Linux, Windows and macOS: no .NET, Python or model needed. [samples/](s
 spoiler and a fair answer about The Hound of the Baskervilles. The skill that teaches an agent to
 use it is on [Agensi](https://agensi.io/skills/spoiler-free-reading-companion-for-epub-books).
 
+The skill carries its own copy of Margin (one Python file, standard library only), so it also works
+without this app. It does more than the commands above:
+- every sentence of an answer needs a quote from the pages read, or it is stopped;
+- it makes an X-Ray page for any EPUB: the people met so far, where, and a recap of each chapter;
+- it remembers your place, with a recap, the words left and an estimated finish date;
+- it makes a file about one character, with quotes from each chapter that names them;
+- it prints a book club sheet that is safe for the slowest reader;
+- it turns hard words from the chapters read into an Anki file.
+
 ## Running it
 
 Requirements: .NET 10 SDK, Python 3.14, and an NVIDIA GPU for the 7B model. Use `--cpu` and the 3B
